@@ -1,37 +1,34 @@
-import styled from 'styled-components'
+import styled from 'styled-components';
 
 export const NavHeader = styled.nav`
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  height: 40px;
+  height: 64px;
   position: sticky;
+  top: 0;
+  z-index: 20;
   background-color: ${props => props.bgColor};
   scroll-behavior: smooth;
 
   @media (max-width: 768px) {
     padding: 10px;
-    height: auto;
+    height: 56px;
   }
-`
+`;
 
-export const ProfileAndLogoutContainer = styled.ul`
+export const HeaderActions = styled.div`
   display: flex;
-  justify-content: space-around;
+  justify-content: flex-end;
   align-items: center;
-  
-  @media (max-width: 768px) {
-    margin-top: 10px;
-  }
-`
+`;
 
 export const ToggleSwitch = styled.label`
   position: relative;
   display: inline-block;
   width: 60px;
   height: 30px;
-  margin-left: 20px;
 
   input {
     opacity: 0;
@@ -68,7 +65,7 @@ export const ToggleSwitch = styled.label`
       top: 50%;
       transform: translateY(-50%);
       font-size: 16px;
-      color: #000000;
+      color: #000;
     }
 
     .sun-icon {
@@ -83,152 +80,4 @@ export const ToggleSwitch = styled.label`
       transition: opacity 0.4s;
     }
   }
-`
-
-
-export const NavBarListItems = styled.li`
-  list-style-type: none;
-  margin-right: 30px;
-
-  @media (max-width: 768px) {
-    margin-right: 10px;
-  }
-`
-
-export const WebsiteLogoImage = styled.img`
-  width: 140px;
-  height: 30px;
-  cursor: pointer;
-
-  @media (max-width: 768px) {
-    width: 100px;
-    height: 25px;
-  }
-`
-export const LogoutButton = styled.button`
-  background-color: transparent;
-  color: ${props => props.color};
-  border-color: ${props => props.color};
-  border-width: 2px;
-  border-style: solid;
-  font-weight: 500;
-  font-size: 14px;
-  font-family: 'Poppins';
-  border-radius: 5px;
-  padding: 5px;
-  width: 80px;
-  cursor: pointer
-
-  &:hover{
-    transform: scale(1.05)
-  }
-  
-  @media (max-width: 768px) {
-    font-size: 14px;
-    width: 80px;
-    padding: 5px;
-  }
-  @media (max-width: 576px) {
-    font-size: 14px;
-    width: 60px;
-    padding: 3px;
-  }
-`
-
-export const LogoutIcon = styled.button`
-  background-color: transparent;
-  color: ${props => props.color};
-  border: none;
-  cursor: pointer
-  display: none;
-
-  @media (max-width: 768px) {
-    display: block;
-  }
-
-`
-
-export const PopupDesign = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: ${props => props.bgColor};
-  box-shadow: 0 2px 5px 0;
-  border-radius: 5px;
-  width: 350px;
-  height: 180px;
-
-  @media (max-width: 768px) {
-    width: 90%;
-    height: auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-  }
-`
-
-export const PopupText = styled.p`
-  color: ${props => props.color};
-  font-size: 18px;
-  font-family: 'Poppins';
-  margin-bottom: 30px;
-
-  @media (max-width: 768px) {
-    font-size: 16px;
-    margin-bottom: 20px;
-  }
-`
-export const HorizontalButtons = styled.div`
-  display: flex;
-  align-items: center;
-  
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
-`
-
-export const CancelButton = styled.button`
-  background-color: transparent;
-  border: 2px solid #909090;
-  color: #909090;
-  font-size: 18px;
-  font-family: 'Poppins';
-  height: 40px;
-  width: 90px;
-  margin-right: 20px;
-  cursor: pointer
-
-  &:hover {
-    background-color: #2161d0;
-    border-color: #2161d0;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    width: 70px;
-    margin-right: 0;
-    margin-bottom: 10px;
-  }
-`
-
-export const ConfirmButton = styled.button`
-  background-color: #3b82f6;
-  border: none;
-  outline: none;
-  color: #ffffff;
-  font-size: 18px;
-  font-family: 'Poppins';
-  height: 40px;
-  width: 90px;
-  cursor: pointer
-
-  &:hover {
-    background-color: #2161d0;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    width: 70px;
-  }
-`
+`;

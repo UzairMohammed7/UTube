@@ -1,61 +1,91 @@
-import {Component} from 'react'
-import {Routes, Route, Navigate} from 'react-router-dom'
-import LoginRoute from './components/LoginRoute'
-import Home from './components/HomeRoute'
-import TrendingRoute from './components/TrendingRoute'
-import GamingRoute from './components/GamingRoute'
-import SavedVideosRoute from './components/SavedVideosRoute'
-import VideoItemDetails from './components/VideoItemDetails'
-import NotFound from './components/NotFound'
-import ProtectedRoute from './components/ProtectedRoute'
+import {Component} from 'react';
+import {Routes, Route, Navigate} from 'react-router-dom';
+import Home from './components/HomeRoute';
+import TrendingRoute from './components/TrendingRoute';
+import GamingRoute from './components/GamingRoute';
+import SavedVideosRoute from './components/SavedVideosRoute';
+import VideoItemDetails from './components/VideoItemDetails';
+import NotFound from './components/NotFound';
+import {createDemoSession} from './demoSession';
 
-import ThemeContext from './context/ThemeContext'
-
-import './App.css'
+import ThemeContext from './context/ThemeContext';
+import './App.css';
 
 class App extends Component {
   state = {
     isDarkTheme: false,
     activeTab: 'HOME',
     savedVideos: [],
-  }
+    sessionStatus: 'loading',
+  };
 
   componentDidMount() {
     const savedVideos = JSON.parse(localStorage.getItem('savedVideos')) || [];
-    this.setState({ savedVideos });
+    this.setState({savedVideos});
+    this.startDemoSession();
   }
+
+  startDemoSession = async () => {
+    this.setState({sessionStatus: 'loading'});
+    try {
+      await createDemoSession();
+      this.setState({sessionStatus: 'ready'});
+    } catch {
+      this.setState({sessionStatus: 'error'});
+    }
+  };
 
   toggleTheme = () => {
-    this.setState(prevState => ({isDarkTheme: !prevState.isDarkTheme}))
-  }
+    this.setState(prevState => ({isDarkTheme: !prevState.isDarkTheme}));
+  };
 
   changeTab = tab => {
-    this.setState({activeTab: tab})
-  }
+    this.setState({activeTab: tab});
+  };
 
   addToSavedVideo = videoDetails => {
-    const {savedVideos} = this.state
-    const videoObject = savedVideos.find(
-      eachVideo => eachVideo.id === videoDetails.id,
-    )
+    const {savedVideos} = this.state;
+    const videoObject = savedVideos.find(eachVideo => eachVideo.id === videoDetails.id);
     if (!videoObject) {
       const updatedVideos = [...savedVideos, videoDetails];
-      this.setState({ savedVideos: updatedVideos });
+      this.setState({savedVideos: updatedVideos});
       localStorage.setItem('savedVideos', JSON.stringify(updatedVideos));
     }
-  }
-
+  };
 
   removeFromSavedVideos = id => {
-    const {savedVideos} = this.state
-    const updateSaveVideos = savedVideos.filter(each => each.id !== id)
-    this.setState({savedVideos: updateSaveVideos})
-    localStorage.setItem('savedVideos', JSON.stringify(updateSaveVideos));
-  }
-
+    const updatedVideos = this.state.savedVideos.filter(each => each.id !== id);
+    this.setState({savedVideos: updatedVideos});
+    localStorage.setItem('savedVideos', JSON.stringify(updatedVideos));
+  };
 
   render() {
-    const {isDarkTheme, activeTab, savedVideos} = this.state
+    const {isDarkTheme, activeTab, savedVideos, sessionStatus} = this.state;
+
+    if (sessionStatus !== 'ready') {
+      return (
+        <main
+          style={{
+            minHeight: '100vh',
+            display: 'grid',
+            placeItems: 'center',
+            padding: '24px',
+            background: '#f9f9f9',
+            color: '#181818',
+            fontFamily: 'Arial, sans-serif',
+            textAlign: 'center',
+          }}
+        >
+          <div role={sessionStatus === 'error' ? 'alert' : 'status'}>
+            <p>{sessionStatus === 'loading' ? 'Preparing the public video demo…' : 'The demo data service is temporarily unavailable.'}</p>
+            {sessionStatus === 'error' && (
+              <button type="button" onClick={this.startDemoSession}>Retry demo</button>
+            )}
+          </div>
+        </main>
+      );
+    }
+
     return (
       <ThemeContext.Provider
         value={{
@@ -69,18 +99,17 @@ class App extends Component {
         }}
       >
         <Routes>
-          <Route path="/login" element={<LoginRoute />} />
-          <Route path="/" element={ <ProtectedRoute> <Home /> </ProtectedRoute> }/>
-          <Route path="/trending" element={ <ProtectedRoute> <TrendingRoute/> </ProtectedRoute> } />
-          <Route path="/gaming" element={ <ProtectedRoute> <GamingRoute/> </ProtectedRoute> } />
-          <Route path="/saved-videos" element={ <ProtectedRoute> <SavedVideosRoute/> </ProtectedRoute> } />
-          <Route path="/videos/:id" element={ <ProtectedRoute> <VideoItemDetails/> </ProtectedRoute>}/>
+          <Route path="/" element={<Home />} />
+          <Route path="/trending" element={<TrendingRoute />} />
+          <Route path="/gaming" element={<GamingRoute />} />
+          <Route path="/saved-videos" element={<SavedVideosRoute />} />
+          <Route path="/videos/:id" element={<VideoItemDetails />} />
           <Route path="/not-found" element={<NotFound />} />
-          <Route path="*" element={<Navigate to="/not-found" />} />
+          <Route path="*" element={<Navigate to="/not-found" replace />} />
         </Routes>
       </ThemeContext.Provider>
-    )
+    );
   }
 }
 
-export default App
+export default App;
