@@ -18,6 +18,17 @@ export const NavHeader = styled.nav`
   }
 `;
 
+export const WebsiteLogoImage = styled.img`
+  display: block;
+  width: 120px;
+  max-height: 36px;
+  object-fit: contain;
+
+  @media (max-width: 480px) {
+    width: 104px;
+  }
+`;
+
 export const HeaderActions = styled.div`
   display: flex;
   justify-content: flex-end;
